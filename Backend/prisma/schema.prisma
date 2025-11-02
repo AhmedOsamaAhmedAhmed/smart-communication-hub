@@ -1,0 +1,45 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id              Int       @id @default(autoincrement())
+  name            String
+  email           String    @unique
+  passwordHash    String
+  createdAt       DateTime  @default(now())
+  
+  sentMessages    Message[] @relation("SentMessages")
+  receivedMessages Message[] @relation("ReceivedMessages")
+}
+
+model Message {
+  id             Int      @id @default(autoincrement())
+  senderId       Int
+  receiverId     Int
+  content        String   
+  conversationId String?
+  timestamp      DateTime @default(now())
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+  
+  sender   User @relation("SentMessages", fields: [senderId], references: [id])
+  receiver User @relation("ReceivedMessages", fields: [receiverId], references: [id])
+  
+  @@index([conversationId])
+  @@index([senderId])
+  @@index([receiverId])
+}
+
+model Insight {
+  id              Int      @id @default(autoincrement())
+  conversationId  String   @unique
+  summary         String
+  sentiment       String   // positive, negative, neutral
+  createdAt       DateTime @default(now())
+}
