@@ -2,6 +2,14 @@ const bcrypt = require('bcryptjs');
 const prisma = require('../config/database');
 const { generateToken } = require('../config/jwt');
 
+
+/**
+ *  @method  POST
+ *  @route   /api/auth/register
+ *  @desc    Register a new user (validate input, hash password, save to DB, return JWT)
+ *  @access  Public
+ */
+
 const register = async (req, res) => {
   try {
     console.log('📝 Registration request received:', { body: req.body });
@@ -81,6 +89,13 @@ const register = async (req, res) => {
   }
 };
 
+/**
+ *  @method  POST
+ *  @route   /api/auth/login
+ *  @desc    Authenticate user (validate credentials, compare password, return JWT)
+ *  @access  Public
+ */
+
 const login = async (req, res) => {
   try {
     console.log('🔑 Login request received:', { email: req.body.email });
@@ -134,6 +149,20 @@ const login = async (req, res) => {
   }
 };
 
+
+
+
+
+
+
+
+/**
+ *  @method  POST
+ *  @route   /api/auth/logout
+ *  @desc    Log out user by clearing authentication cookie (JWT)
+ *  @access  Private
+ */
+
 const logout = async (req, res) => {
   try {
     res.clearCookie('token', {
@@ -148,6 +177,14 @@ const logout = async (req, res) => {
     res.status(500).json({ error: error.message });
   }
 };
+
+
+/**
+ *  @method  GET
+ *  @route   /api/auth/me
+ *  @desc    Get currently authenticated user's profile data
+ *  @access  Private (requires valid JWT)
+ */
 
 const getMe = async (req, res) => {
   try {

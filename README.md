@@ -164,18 +164,7 @@ const analyzeSentiment = (messages) => {
   const negativeWords = ['problem', 'issue', 'difficult', 'sorry'];
   
   // Calculate sentiment score
-  let score = 0;
-  messages.forEach(msg => {
-    positiveWords.forEach(word => {
-      if (msg.content.toLowerCase().includes(word)) score++;
-    });
-    negativeWords.forEach(word => {
-      if (msg.content.toLowerCase().includes(word)) score--;
-    });
-  });
-  
-  return score > 0 ? 'positive' : score < 0 ? 'negative' : 'neutral';
-};
+
 Future AI Enhancements
 🔮 Predictive Text - AI-powered message completion
 🌐 Multi-language Support - Real-time translation

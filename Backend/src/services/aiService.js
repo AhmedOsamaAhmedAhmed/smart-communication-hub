@@ -1,10 +1,10 @@
 const prisma = require('../config/database');
 
-// Mock AI implementation
+
 const generateMockInsight = (messages) => {
   const text = messages.map(m => m.text).join(' ');
   
-  // Simple sentiment analysis
+ 
   const positiveWords = ['good', 'great', 'excellent', 'happy', 'love', 'thanks'];
   const negativeWords = ['bad', 'terrible', 'hate', 'angry', 'sad', 'problem'];
   
@@ -28,7 +28,7 @@ const generateMockInsight = (messages) => {
   return { summary, sentiment };
 };
 
-// Optional: Real OpenAI integration
+
 const generateOpenAIInsight = async (messages) => {
   // Requires: npm install openai
   // const OpenAI = require('openai');
@@ -65,12 +65,12 @@ const generateInsights = async (conversationId, useOpenAI = false) => {
       throw new Error('No messages found for this conversation');
     }
     
-    // Generate insights
+   
     const { summary, sentiment } = useOpenAI 
       ? await generateOpenAIInsight(messages)
       : generateMockInsight(messages);
     
-    // Save insights
+   
     const insight = await prisma.insight.upsert({
       where: { conversationId },
       update: { summary, sentiment },

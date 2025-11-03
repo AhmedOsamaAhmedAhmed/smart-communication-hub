@@ -1,6 +1,12 @@
 const { generateInsights } = require('../services/aiService');
 const prisma = require('../config/database');
 
+/**
+ *  @method  GET
+ *  @route   /api/insights/:conversationId
+ *  @desc    Retrieve AI-generated insights for a specific conversation
+ *  @access  Private
+ */
 const getInsights = async (req, res) => {
   try {
     const { conversationId } = req.params;
@@ -21,6 +27,12 @@ const getInsights = async (req, res) => {
   }
 };
 
+/**
+ *  @method  POST
+ *  @route   /api/insights/refresh
+ *  @desc    Regenerate and update AI insights for a specific conversation
+ *  @access  Private
+ */
 const refreshInsights = async (req, res) => {
   try {
     const { conversationId } = req.body;
